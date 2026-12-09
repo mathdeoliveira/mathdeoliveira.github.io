@@ -248,6 +248,22 @@
                     </article>
 
                     <article class="card card--public" data-cat="publico">
+                        <button class="card__btn" type="button">
+                            <span class="card__org">Projeto pessoal · GitHub</span>
+                            <h3>Simulador de políticas de crédito</h3>
+                            <span class="card__num">4.096</span>
+                            <span class="card__cap">combinações de regras simuladas</span>
+                            <span class="card__foot"><span class="tag tag--sim">Simulação · dados sintéticos</span><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
+                        </button>
+                        <div class="card__detail" hidden>
+                            <p><strong>O que fiz.</strong> Um simulador aberto para testar uma política de crédito inteira antes de ligar qualquer regra. Ele mede aprovação, inadimplência dos contratos mantidos, bons e ruins removidos e a contribuição de cada regra, compara champion × challenger e desenha a fronteira eficiente de todas as combinações de regras.</p>
+                            <p><strong>Resultado.</strong> No estudo com 60 mil propostas sintéticas de pequenas empresas, nenhuma combinação das 12 regras candidatas, todas fictícias, chega à meta de inadimplência de exemplo. A saída é ordenar melhor o risco e colocar preço nele, não cortar mais.</p>
+                            <img class="modal__img" src="assets/img/simulador-politicas.png" alt="Tela da fronteira eficiente no simulador, com todas as combinações de regras e a política atual" loading="lazy" width="1200" height="1143">
+                            <p class="modal__links">Python, Polars e Streamlit, com 53 testes automatizados. <a href="https://github.com/mathdeoliveira/credit-policy-simulator" target="_blank" rel="noopener">Ver código no GitHub <i class="uil uil-arrow-right"></i></a></p>
+                        </div>
+                    </article>
+
+                    <article class="card card--public" data-cat="publico">
                         <a class="card__btn" href="esteira.html">
                             <span class="card__org">Projeto pessoal · Simulador</span>
                             <h3>Esteira de crédito interativa</h3>
