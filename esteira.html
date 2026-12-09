@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esteira de crédito em 4 etapas | Matheus de Oliveira</title>
+    <meta name="description" content="Simulador de uma esteira de crédito em 4 etapas: rating, capacidade de pagamento, limite e preço, decisão com motivo. Regras fictícias.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v3.0.6/css/line.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav wrap" aria-label="Principal">
+            <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true">MO</span>Matheus de Oliveira</a>
+            <a href="index.html#projetos" class="nav__back"><i class="uil uil-arrow-left" aria-hidden="true"></i> Projetos</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro wrap">
+            <div class="intro__text">
+                <p class="kicker">Projeto · simulador de crédito</p>
+                <h1>Esteira de crédito em 4 etapas</h1>
+                <p class="lead">Uma esteira em que a avaliação do cliente não muda com o valor pedido. Primeiro o rating, depois a capacidade de pagamento, o limite e o preço, e só no fim a decisão, sempre com o motivo.</p>
+                <p class="lead lead--small">Mude o valor pedido e repare: as três primeiras etapas não se mexem. Mude a renda, as dívidas ou o score e veja o que acontece com o limite e a taxa.</p>
+                <ul class="theses">
+                    <li><span>01</span>O pedido não entra no cálculo do risco.</li>
+                    <li><span>02</span>Risco de crédito não recusa: vira preço.</li>
+                    <li><span>03</span>Toda decisão sai com o motivo.</li>
+                </ul>
+            </div>
+
+            <div class="engine" aria-labelledby="engine-title">
+                <div class="engine__head">
+                    <h2 id="engine-title">Simulador</h2>
+                    <span class="engine__note">parâmetros fictícios</span>
+                </div>
+
+                <form class="engine__inputs" id="engine-form" onsubmit="return false">
+                    <fieldset>
+                        <legend>O cliente</legend>
+                        <label class="field">
+                            <span>Score de bureau <output id="o-score">620</output></span>
+                            <input type="range" id="i-score" min="0" max="1000" step="10" value="620">
+                        </label>
+                        <label class="field">
+                            <span>Restrições no bureau</span>
+                            <select id="i-restr">
+                                <option value="30" selected>Nenhuma</option>
+                                <option value="15">Baixas ou antigas</option>
+                                <option value="0">Altas ou recentes</option>
+                            </select>
+                        </label>
+                        <label class="field">
+                            <span>Renda mensal <output id="o-renda">R$ 6.000</output></span>
+                            <input type="range" id="i-renda" min="1000" max="30000" step="500" value="6000">
+                        </label>
+                        <label class="field">
+                            <span>Dívidas que vencem no mês <output id="o-divida">R$ 900</output></span>
+                            <input type="range" id="i-divida" min="0" max="15000" step="100" value="900">
+                        </label>
+                    </fieldset>
+                    <fieldset class="fieldset--ask">
+                        <legend>O pedido</legend>
+                        <label class="field">
+                            <span>Valor pedido <output id="o-pedido">R$ 30.000</output></span>
+                            <input type="range" id="i-pedido" min="1000" max="150000" step="1000" value="30000">
+                        </label>
+                        <label class="field">
+                            <span>Prazo</span>
+                            <select id="i-prazo">
+                                <option value="12">12 meses</option>
+                                <option value="24">24 meses</option>
+                                <option value="36" selected>36 meses</option>
+                            </select>
+                        </label>
+                    </fieldset>
+                </form>
+
+                <ol class="stages" aria-live="polite">
+                    <li class="stage" id="s1">
+                        <span class="stage__n">1</span>
+                        <div class="stage__body">
+                            <span class="stage__name">Rating do cliente</span>
+                            <span class="stage__value" id="r-rating">B</span>
+                            <span class="stage__detail" id="r-rating-d">PD 6% · usa só o cliente</span>
+                        </div>
+                        <span class="stage__same">não mudou</span>
+                    </li>
+                    <li class="stage" id="s2">
+                        <span class="stage__n">2</span>
+                        <div class="stage__body">
+                            <span class="stage__name">Capacidade de pagamento</span>
+                            <span class="stage__value" id="r-cap">R$ 1.200/mês</span>
+                            <span class="stage__detail" id="r-cap-d">35% da renda menos as dívidas do mês</span>
+                        </div>
+                        <span class="stage__same">não mudou</span>
+                    </li>
+                    <li class="stage" id="s3">
+                        <span class="stage__n">3</span>
+                        <div class="stage__body">
+                            <span class="stage__name">Limite e preço</span>
+                            <span class="stage__value" id="r-lim">R$ 25.800</span>
+                            <span class="stage__detail" id="r-lim-d">taxa 2,4% a.m. · apetite 90% do rating B</span>
+                        </div>
+                        <span class="stage__same">não mudou</span>
+                    </li>
+                    <li class="stage stage--decision" id="s4">
+                        <span class="stage__n">4</span>
+                        <div class="stage__body">
+                            <span class="stage__name">Decisão com motivo</span>
+                            <span class="stage__value" id="r-dec">Aprova até R$ 25.800</span>
+                            <span class="stage__detail" id="r-dec-d">O pedido passa do limite definido pela capacidade e pelo apetite do rating.</span>
+                        </div>
+                    </li>
+                </ol>
+                <p class="engine__foot">Regras simplificadas para demonstrar o método. Não são as regras nem os parâmetros de nenhuma empresa.</p>
+            </div>
+        </section>
+
+        <section class="block" id="regras">
+            <div class="wrap">
+                <header class="block__head">
+                    <p class="kicker">Como funciona</p>
+                    <h2>As regras do simulador</h2>
+                </header>
+                <ol class="flow">
+                    <li><span class="flow__n">1</span><h3>Rating</h3><p>Score de bureau e restrições viram pontos de 0 a 100 e uma letra de A a E, cada uma com sua PD. Só dados do cliente.</p></li>
+                    <li><span class="flow__n">2</span><h3>Capacidade</h3><p>Até 35% da renda, menos as dívidas que vencem no mês. Se não sobra nada, a parcela não cabe.</p></li>
+                    <li><span class="flow__n">3</span><h3>Limite e preço</h3><p>A parcela aceita é a capacidade vezes o apetite do rating. O limite é o valor presente dessa parcela, à taxa do rating, até o teto por cliente.</p></li>
+                    <li><span class="flow__n">4</span><h3>Decisão</h3><p>Só aqui o pedido entra: aprova se cabe no limite, faz contraproposta se passa e recusa só por capacidade ou valor mínimo.</p></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer__in">
+            <span>Matheus de Oliveira · Uberlândia, MG</span>
+            <span>Os parâmetros deste simulador são fictícios.</span>
+        </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+</body>
+
+</html>
