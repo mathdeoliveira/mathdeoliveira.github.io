@@ -54,10 +54,6 @@ img { max-width: 100%; display: block; }
 .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 6px 14px; margin-bottom: 22px; }
 .pill__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
 .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: var(--muted); background: var(--alt); border: 1px solid var(--line); }
-.tag--prod { color: var(--prod); background: var(--prod-bg); border-color: transparent; }
-.tag--real { color: var(--real); background: var(--real-bg); border-color: transparent; }
-.tag--sim { color: var(--sim); background: var(--sim-bg); border-color: transparent; }
-.tag--proj { color: var(--proj); background: var(--proj-bg); border-color: transparent; }
 .kicker { font-size: 13.5px; font-weight: 600; color: var(--brand); margin-bottom: 12px; }
 
 /* hero */
@@ -108,7 +104,7 @@ img { max-width: 100%; display: block; }
 .card__cap { font-size: 14px; color: var(--muted); }
 .card__text { font-size: 14.5px; color: var(--text); }
 .card__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
-.card__more { font-size: 13.5px; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 2px; }
+.card__more { margin-left: auto; font-size: 13.5px; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 2px; }
 .card--public .card__btn { background: linear-gradient(180deg, #fff, var(--brand-soft)); }
 
 /* modal */
