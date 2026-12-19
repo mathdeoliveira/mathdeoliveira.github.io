@@ -109,7 +109,7 @@
             <div class="wrap">
                 <div class="section__head">
                     <h2>Projetos</h2>
-                    <p>Clique em um projeto para ver o que fiz e o resultado.</p>
+                    <p>Clique em um projeto para ver o problema, o que fiz, os dados usados e o resultado.</p>
                 </div>
 
                 <div class="filters" role="group" aria-label="Filtrar projetos">
@@ -121,7 +121,7 @@
                 </div>
 
                 <div class="grid" id="project-grid">
-                    <article class="card" data-cat="politica">
+                    <article class="card" data-cat="politica" id="motor-pf">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Crédito PF</span>
                             <h3>Motor de crédito para autônomos</h3>
@@ -130,12 +130,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> Autônomos têm pouca renda comprovada e muitos eram recusados em bloco, mesmo quando o risco cabia num preço.</p>
                             <p><strong>O que fiz.</strong> Desenhei a política de ponta a ponta: elegibilidade, rating com dados alternativos, preço pelo risco e capacidade de pagamento. Só a elegibilidade e a capacidade recusam; o risco vira preço.</p>
+                            <p><strong>Dados usados.</strong> Dados alternativos de atividade econômica digital e as propostas da validação.</p>
                             <p><strong>Resultado.</strong> Na validação, 82% das decisões saíram automáticas e 70% dos clientes que o parceiro recusava passaram, numa faixa de preço que cobre o risco. O motor está em produção.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="modelos">
+                    <article class="card" data-cat="modelos" id="pd-concessao">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Concessão</span>
                             <h3>Modelo de PD na concessão</h3>
@@ -144,12 +146,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> O rating anterior e as PDs de bureau ordenavam mal o risco das propostas.</p>
                             <p><strong>O que fiz.</strong> Scorecard WoE com regressão logística, validado fora do tempo e testado contra 15 modelos de machine learning. Ficou o mais interpretável e estável.</p>
+                            <p><strong>Dados usados.</strong> Propostas e contratos por safra, com as PDs de bureau como referência de comparação.</p>
                             <p><strong>Resultado.</strong> Gini fora do tempo 38% acima das PDs de bureau e quase 3× o do rating anterior. Foi para produção com 99% de paridade entre desenvolvimento e produção.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="modelos">
+                    <article class="card" data-cat="modelos" id="score-me-epp">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Crédito PJ</span>
                             <h3>Score de risco para ME e EPP</h3>
@@ -158,12 +162,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> O modelo anterior separava pouco o risco das empresas, sobretudo no EPP.</p>
                             <p><strong>O que fiz.</strong> Novo score de risco para micro e pequenas empresas, com shadow mode em todas as análises antes da virada e retorno automático ao modelo anterior em caso de falha.</p>
+                            <p><strong>Dados usados.</strong> Propostas e contratos de micro e pequenas empresas.</p>
                             <p><strong>Resultado.</strong> Em produção, com Gini 13 p.p. maior (26 p.p. no EPP) e cerca de 6% mais limite para os clientes de menor risco, sem mudar quem é aprovado.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="pricing">
+                    <article class="card" data-cat="pricing" id="capacidade-pagamento">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Crédito PJ</span>
                             <h3>Capacidade de pagamento e pricing</h3>
@@ -172,12 +178,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> A capacidade descontava o saldo inteiro das dívidas no SCR, o que esmagava a capacidade de bons clientes e os recusava só por isso.</p>
                             <p><strong>O que fiz.</strong> Redesenhei a capacidade de pagamento a partir do SCR: cada dívida pesa pelo que compromete no mês, por qualidade e prazo, e não pelo saldo inteiro. A taxa passou a seguir o risco, calibrada pelo RAROC, com perda esperada e capital econômico.</p>
+                            <p><strong>Dados usados.</strong> Dívidas do SCR por qualidade e prazo, perda esperada e capital econômico.</p>
                             <p><strong>Resultado.</strong> Estimativa de destravar cerca de 300 clientes recusados só por capacidade e ampliar o limite de quem já era aprovado. O novo pricing rodou em shadow mode antes da virada.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="politica">
+                    <article class="card" data-cat="politica" id="esteira-pj">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Crédito PJ</span>
                             <h3>Esteira de concessão em 4 etapas</h3>
@@ -186,12 +194,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
-                            <p><strong>O que fiz.</strong> Quando o risco é calculado sobre o valor pedido, pedir menos pode liberar mais. Redesenhei a concessão em 4 etapas (rating, capacidade, limite pela perda esperada e decisão com motivo) e levei à diretoria a simulação e as opções de decisão.</p>
+                            <p><strong>O problema.</strong> O mesmo cliente recebia limites diferentes conforme o valor pedido: pedir menos podia liberar mais.</p>
+                            <p><strong>O que fiz.</strong> Como o risco era calculado sobre o valor pedido, redesenhei a concessão em 4 etapas (rating, capacidade, limite pela perda esperada e decisão com motivo) e levei à diretoria a simulação e as opções de decisão.</p>
+                            <p><strong>Dados usados.</strong> Propostas reais de crédito PJ, usadas na simulação.</p>
                             <p><strong>Resultado.</strong> Mesma resposta para o mesmo cliente, qualquer que seja o pedido, e PD média dos aprovados 7% menor na simulação.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="politica">
+                    <article class="card" data-cat="politica" id="restricao-segmento">
                         <button class="card__btn" type="button">
                             <span class="card__org">Finza · Política</span>
                             <h3>Plano de restrição por segmento</h3>
@@ -200,12 +210,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> A inadimplência precisava cair, e apertar a política toda cortaria também a parte da carteira que performa.</p>
                             <p><strong>O que fiz.</strong> Em vez de apertar a política toda, um plano por segmento levado ao conselho: restringir onde o risco se concentra e preservar onde a carteira performa.</p>
+                            <p><strong>Dados usados.</strong> Carteira por segmento e safra, com o perfil de inadimplência por HMM e árvore de decisão.</p>
                             <p><strong>Resultado.</strong> Corta 3× mais crédito ruim do que bom, com queda projetada de 268 bps na inadimplência.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="politica">
+                    <article class="card" data-cat="politica" id="credito-massificado">
                         <button class="card__btn" type="button">
                             <span class="card__org">Tribanco · Crédito PJ</span>
                             <h3>Crédito massificado e esteira automatizada</h3>
@@ -214,12 +226,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> Crescer a concessão PJ em escala sem sair do apetite de risco da instituição.</p>
                             <p><strong>O que fiz.</strong> Redefini o apetite de risco com clusterização (Python, SAS e SQL), estruturei o crédito massificado com integração a bureaus e pontos de corte calibrados com backtesting, e desenvolvi a esteira automatizada com testes campeão × desafiante.</p>
+                            <p><strong>Dados usados.</strong> Bureaus integrados à esteira e o histórico de concessões usado no backtesting dos pontos de corte.</p>
                             <p><strong>Resultado.</strong> +36% no volume de concessões, mais de R$ 100 milhões liberados com 53% de aprovação no público-alvo e R$ 25 milhões a mais em crédito concedido pelo novo apetite de risco.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="modelos">
+                    <article class="card" data-cat="modelos" id="safras">
                         <button class="card__btn" type="button">
                             <span class="card__org">Tribanco · Carteira</span>
                             <h3>Monitoramento de safras</h3>
@@ -228,12 +242,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> A piora de uma safra precisava aparecer antes de virar perda.</p>
                             <p><strong>O que fiz.</strong> Processos de monitoramento das safras de crédito para antecipar deteriorações da carteira, além de um data mart analítico de crédito com pipelines em SQL e Python.</p>
+                            <p><strong>Dados usados.</strong> Safras de crédito PJ e um data mart analítico que reúne várias fontes.</p>
                             <p><strong>Resultado.</strong> Perdas evitadas de cerca de R$ 20 milhões, ajustes de política nas novas concessões e consultas estratégicas 50% mais rápidas.</p>
                         </div>
                     </article>
 
-                    <article class="card" data-cat="modelos">
+                    <article class="card" data-cat="modelos" id="inadimplencia-explicavel">
                         <button class="card__btn" type="button">
                             <span class="card__org">Kyros · Concessão</span>
                             <h3>Modelo de inadimplência explicável</h3>
@@ -242,12 +258,14 @@
                             <span class="card__foot"><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> A área de crédito precisava aceitar menos clientes propensos a inadimplir e saber explicar o motivo de cada decisão.</p>
                             <p><strong>O que fiz.</strong> Modelo de probabilidade de inadimplência para apoiar a concessão de empréstimos, com a explicação dos motivos de cada cliente. Também segmentei mais de 200 mil clientes em 6 perfis de inadimplência e simulei cenários por perfil.</p>
+                            <p><strong>Dados usados.</strong> Base de clientes de empréstimo, com mais de 200 mil clientes na segmentação.</p>
                             <p><strong>Resultado.</strong> 20% menos aceitação de clientes propensos a inadimplir.</p>
                         </div>
                     </article>
 
-                    <article class="card card--public" data-cat="publico">
+                    <article class="card card--public" data-cat="publico" id="pricing">
                         <button class="card__btn" type="button">
                             <span class="card__org">Projeto pessoal · GitHub</span>
                             <h3>Pricing de crédito além do custo mais margem</h3>
@@ -256,13 +274,15 @@
                             <span class="card__foot"><span class="tag">Python</span><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
-                            <p><strong>O que fiz.</strong> A precificação de dois produtos, moto elétrica para pessoa física e equipamento industrial para ME e EPP, feita do zero com dados sintéticos. Cada contrato tem lucro e RAROC próprios, com capital pela fórmula IRB. A parcela é ajustada à capacidade de pagamento, e a curva de aceite separa o efeito do preço do desconto do vendedor e enxerga a seleção adversa. Com isso, otimizei a tabela de taxas por célula e desenhei o teste de preço que prova a troca antes de ligar.</p>
-                            <p><strong>Resultado.</strong> Num credor de nicho simulado, com cerca de 150 motos financiadas por mês, a tabela otimizada gera 10,4% mais lucro econômico que a de custo mais margem, com o mesmo volume e sem subir a taxa média (mediana de 20 bases). Para o cliente, as notas boas pagam um pouco mais e as arriscadas, menos; a capacidade de pagamento decide prazo e valor, e a pauta do comitê decide entre contraproposta e recusa. Otimizar sem enxergar a seleção adversa prometia um RAROC de 83% e entregava 51%.</p>
+                            <p><strong>O problema.</strong> Uma tabela de custo mais margem diz quanto o contrato custa, mas não quem aceita a oferta nem quanto a carteira rende depois.</p>
+                            <p><strong>O que fiz.</strong> A precificação de três produtos, feita do zero com dados sintéticos: moto elétrica para pessoa física, equipamento industrial para ME e EPP e crédito pessoal vendido no app. Cada contrato tem lucro e RAROC próprios, com capital pela fórmula IRB. A parcela é ajustada à capacidade de pagamento, e a curva de aceite separa o efeito do preço do desconto do vendedor e enxerga a seleção adversa. Com isso, otimizei a tabela de taxas por célula e desenhei o teste de preço que prova a troca antes de ligar. No crédito pessoal, acompanhei o funil da simulação ao contrato e montei a DRE do mês contrato a contrato, pela Resolução 4.966 e pela antiga 2.682, também em SQL.</p>
+                            <p><strong>Dados usados.</strong> Cotações sintéticas de três produtos em 24 safras, com a taxa do concorrente, o desconto do vendedor e um teste de preço sorteado; no crédito pessoal, o funil da simulação ao contrato.</p>
+                            <p><strong>Resultado.</strong> Num credor de nicho simulado, com cerca de 150 motos financiadas por mês, a tabela otimizada gera 10,4% mais lucro econômico que a de custo mais margem, com o mesmo volume e sem subir a taxa média (mediana de 20 bases). Para o cliente, as notas boas pagam um pouco mais e as arriscadas, menos; a capacidade de pagamento decide prazo e valor, e a pauta do comitê decide entre contraproposta e recusa. Otimizar sem enxergar a seleção adversa prometia um RAROC de 83% e entregava 51%. No crédito pessoal, a tabela 0,15 p.p. mais cara derruba a passagem de simulação para proposta de 50% para 41%; e, pela 4.966, a safra nasce no vermelho e só empata no 11º mês, com o mesmo lucro da regra antiga no prazo todo.</p>
                             <img class="modal__img" src="assets/img/loan-pricing.png" alt="Tela de resultado: a tabela de custo mais margem contra a otimizada no mesmo volume, com a DRE e a ponte do lucro econômico" loading="lazy" width="1060" height="1250">
-                            <p class="modal__links">Python, Polars e Streamlit, com 88 testes automatizados. <a href="https://github.com/mathdeoliveira/loan-pricing-optimizer" target="_blank" rel="noopener">Ver código no GitHub <i class="uil uil-arrow-right"></i></a> <a href="https://medium.com/@matheusdeoliveiraalves/pricing-de-cr%C3%A9dito-o-pre%C3%A7o-tamb%C3%A9m-escolhe-quem-entra-na-carteira-246629d13035" target="_blank" rel="noopener">Ler o artigo no Medium <i class="uil uil-arrow-right"></i></a></p>
+                            <p class="modal__links">Python, SQL (DuckDB), Polars e Streamlit, com 101 testes automatizados. <a href="https://github.com/mathdeoliveira/loan-pricing-optimizer" target="_blank" rel="noopener">Ver código no GitHub <i class="uil uil-arrow-right"></i></a> <a href="https://medium.com/@matheusdeoliveiraalves/pricing-de-cr%C3%A9dito-o-pre%C3%A7o-tamb%C3%A9m-escolhe-quem-entra-na-carteira-246629d13035" target="_blank" rel="noopener">Ler o artigo no Medium <i class="uil uil-arrow-right"></i></a></p>
                         </div>
                     </article>
-                    <article class="card card--public" data-cat="publico">
+                    <article class="card card--public" data-cat="publico" id="modelo-pd">
                         <button class="card__btn" type="button">
                             <span class="card__org">Projeto pessoal · GitHub</span>
                             <h3>Modelo de PD, do alvo ao monitoramento</h3>
@@ -271,14 +291,16 @@
                             <span class="card__foot"><span class="tag">Python</span><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> Num modelo de PD, os erros mais caros quase nunca estão no algoritmo: estão no alvo, no vazamento de dados, na calibração e no que acontece depois da produção.</p>
                             <p><strong>O que fiz.</strong> Um modelo de PD de concessão para empréstimo pessoal, feito do zero com dados sintéticos e cobrindo o ciclo inteiro. Escolhi o alvo com evidência (ponto de não retorno, janela e cinco alternativas) e construí as variáveis a partir do histórico bruto de bureau, só com o que existia na data da proposta, em Python e em SQL, com teste de vazamento. O scorecard WoE com regressão logística foi validado fora do tempo por safra, calibrado por rating, comparado com LightGBM, XGBoost e CatBoost e levado a preço, provisão e política, com <em>model card</em> e um relatório mensal de monitoramento com gatilhos. A IA só transforma os motivos da decisão em texto, e um verificador confere cada frase contra os fatos.</p>
+                            <p><strong>Dados usados.</strong> Propostas sintéticas de empréstimo pessoal, com o histórico bruto de bureau de cada cliente.</p>
                             <p><strong>Resultado.</strong> Na mediana de 20 bases sintéticas, com a mesma inadimplência da política de referência, o modelo aprova 88% em vez de 80% e gera 9% mais resultado; com o mesmo volume, corta cerca de 10% da perda. Na virada do ciclo, o relatório mensal pede revisão no 6º mês, dez meses antes dos testes de calibração, enquanto o PSI segue verde. E as mesmas variáveis montadas sem filtro de data chegam a um Gini de 0,92 no teste e caem para 0,22 em produção: é para isso que existe o teste de vazamento.</p>
                             <img class="modal__img" src="assets/img/pd-scorecard.png" alt="Tela que explica uma recusa: os motivos do scorecard, o texto escrito a partir deles e o verificador de fidelidade aprovado" loading="lazy" width="1200" height="1460">
                             <p class="modal__links">Python, SQL (DuckDB), Polars, scikit-learn, statsmodels, LightGBM, XGBoost, CatBoost, SHAP, MLflow e Streamlit, com 100 testes automatizados. <a href="https://github.com/mathdeoliveira/pd-scorecard" target="_blank" rel="noopener">Ver código no GitHub <i class="uil uil-arrow-right"></i></a> <a href="https://medium.com/@matheusdeoliveiraalves/modelo-de-pd-com-ia-o-scorecard-decide-a-ia-explica-78db9ef05e85" target="_blank" rel="noopener">Ler o artigo no Medium <i class="uil uil-arrow-right"></i></a></p>
                         </div>
                     </article>
 
-                    <article class="card card--public" data-cat="publico">
+                    <article class="card card--public" data-cat="publico" id="simulador-politicas">
                         <button class="card__btn" type="button">
                             <span class="card__org">Projeto pessoal · GitHub</span>
                             <h3>Simulador de políticas de crédito</h3>
@@ -287,7 +309,9 @@
                             <span class="card__foot"><span class="tag">Python</span><span class="card__more">Detalhes <i class="uil uil-arrow-right"></i></span></span>
                         </button>
                         <div class="card__detail" hidden>
+                            <p><strong>O problema.</strong> Apertar regras de corte parece o caminho natural para baixar a inadimplência, mas quase nunca se sabe, antes de ligar, quanto cada regra corta de crédito bom e de ruim.</p>
                             <p><strong>O que fiz.</strong> Um simulador aberto para testar uma política de crédito inteira antes de ligar qualquer regra. Ele mede aprovação, inadimplência dos contratos mantidos, bons e ruins removidos e a contribuição de cada regra, compara champion × challenger e desenha a fronteira eficiente de todas as combinações de regras.</p>
+                            <p><strong>Dados usados.</strong> 60 mil propostas sintéticas de pequenas empresas e 12 regras candidatas fictícias.</p>
                             <p><strong>Resultado.</strong> No estudo com 60 mil propostas sintéticas de pequenas empresas, nenhuma combinação das 12 regras candidatas, todas fictícias, chega à meta de inadimplência de exemplo. A saída é ordenar melhor o risco e colocar preço nele, não cortar mais.</p>
                             <img class="modal__img" src="assets/img/simulador-politicas.png" alt="Tela da fronteira eficiente no simulador, com todas as combinações de regras e a política atual" loading="lazy" width="1200" height="1143">
                             <p class="modal__links">Python, Polars e Streamlit, com 53 testes automatizados. <a href="https://github.com/mathdeoliveira/credit-policy-simulator" target="_blank" rel="noopener">Ver código no GitHub <i class="uil uil-arrow-right"></i></a> <a href="https://medium.com/@matheusdeoliveiraalves/pol%C3%ADtica-de-cr%C3%A9dito-por-que-apertar-regras-de-corte-n%C3%A3o-zera-a-inadimpl%C3%AAncia-9af4cb79f4ec" target="_blank" rel="noopener">Ler o artigo no Medium <i class="uil uil-arrow-right"></i></a></p>
@@ -427,6 +451,7 @@
             <div class="modal__stat"><span class="modal__num" id="modal-num"></span><span class="modal__cap" id="modal-cap"></span></div>
             <div class="modal__body" id="modal-body"></div>
             <div id="modal-tag"></div>
+            <button class="modal__share" id="modal-share" type="button"><i class="uil uil-link" aria-hidden="true"></i> <span>Copiar link deste projeto</span></button>
         </div>
     </dialog>
 

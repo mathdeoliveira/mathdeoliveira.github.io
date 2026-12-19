@@ -38,23 +38,61 @@
     var $ = function (id) { return document.getElementById(id); };
     var text = function (el, sel) { var x = el.querySelector(sel); return x ? x.textContent : ''; };
 
+    var shareBtn = $('modal-share');
+    var shareLabel = shareBtn ? shareBtn.querySelector('span') : null;
+    var SHARE_TEXT = 'Copiar link deste projeto';
+    var bySlug = {};
+    var clearHash = function () {
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    };
+
+    function open(card, updateUrl) {
+        var detail = card.querySelector('.card__detail');
+        $('modal-org').textContent = text(card, '.card__org');
+        $('modal-title').textContent = text(card, 'h3');
+        $('modal-num').textContent = text(card, '.card__num');
+        $('modal-cap').textContent = text(card, '.card__cap');
+        $('modal-body').innerHTML = detail.innerHTML;
+        var tag = card.querySelector('.tag');
+        $('modal-tag').innerHTML = tag ? tag.outerHTML : '';
+        if (shareLabel) shareLabel.textContent = SHARE_TEXT;
+        if (updateUrl && card.id) history.replaceState(null, '', '#' + card.id);
+        if (!modal.open) modal.showModal();
+    }
+
     cards.forEach(function (card) {
         var detail = card.querySelector('.card__detail');
         var btn = card.querySelector('button.card__btn');
         if (!detail || !btn) return;
-        btn.addEventListener('click', function () {
-            $('modal-org').textContent = text(card, '.card__org');
-            $('modal-title').textContent = text(card, 'h3');
-            $('modal-num').textContent = text(card, '.card__num');
-            $('modal-cap').textContent = text(card, '.card__cap');
-            $('modal-body').innerHTML = detail.innerHTML;
-            var tag = card.querySelector('.tag');
-            $('modal-tag').innerHTML = tag ? tag.outerHTML : '';
-            modal.showModal();
-        });
+        if (card.id) bySlug[card.id] = card;
+        btn.addEventListener('click', function () { open(card, true); });
     });
-    modal.querySelector('.modal__close').addEventListener('click', function () { modal.close(); });
-    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+
+    function openFromHash() {
+        var card = bySlug[decodeURIComponent(location.hash.slice(1))];
+        if (!card) return;
+        card.scrollIntoView({ block: 'center', behavior: 'instant' });
+        open(card, false);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+
+    if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+            var url = location.origin + location.pathname + location.hash;
+            var done = function () { shareLabel.textContent = 'Link copiado'; };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done, function () { shareLabel.textContent = url; });
+            } else {
+                shareLabel.textContent = url;
+            }
+        });
+    }
+    var closeModal = function () { modal.close(); clearHash(); };
+    modal.addEventListener('close', clearHash);
+    modal.addEventListener('cancel', clearHash);
+    modal.querySelector('.modal__close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
 })();
 
 /* Esteira de demonstração: regras e parâmetros fictícios */
